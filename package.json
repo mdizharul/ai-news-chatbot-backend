@@ -18,7 +18,7 @@
     "redis",
     "express"
   ],
-  "author": "",
+  "author": "MD Izharul Ansari",
   "license": "MIT",
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

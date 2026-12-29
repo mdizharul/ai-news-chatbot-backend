@@ -1,6 +1,30 @@
-# News Chatbot Backend - RAG Pipeline
+# RAG News Chatbot — Backend
 
-A production-ready REST API backend for a RAG-powered news chatbot using Express, Redis, and Google Gemini AI.
+Ask questions about today's news and get answers grounded in real articles, with sources.
+This Express API scrapes news sites, embeds the articles, retrieves the closest ones with
+vector search and has Google Gemini answer from them. Chat sessions live in Redis.
+
+**Live demo:** https://ai-news-chatbot-frontend.vercel.app · **Frontend repo:** https://github.com/mdizharul/ai-news-chatbot-frontend
+
+**Stack:** Node.js, Express, Google Gemini, Jina embeddings, Qdrant (vector DB), Redis, Cheerio
+
+## How it works
+
+```
+News sites ──scrape (Cheerio)──▶ articles ──embed (Jina)──▶ Qdrant
+                                                              │
+User question ──embed──▶ top-k similar articles ◀─────────────┘
+                              │
+                              ▼
+                Gemini answers from those articles (+ source links)
+                              │
+                              ▼
+                 Session history cached in Redis (1-hour TTL)
+```
+
+![Architecture diagram](docs/architecture-diagram.avif)
+
+![Vector DB flow](docs/vector-db-diagram.avif)
 
 ## 🎯 Features
 
@@ -43,8 +67,8 @@ news-chatbot-backend/
 1. **Clone and install**
 
 ```bash
-git clone <your-repo-url>
-cd news-chatbot-backend
+git clone https://github.com/mdizharul/ai-news-chatbot-backend.git
+cd ai-news-chatbot-backend
 npm install
 ```
 
